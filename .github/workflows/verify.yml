@@ -1,0 +1,43 @@
+name: Verify Zenvia
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: zenvia_test
+          MYSQL_USER: zenvia_test
+          MYSQL_PASSWORD: local_fixture_only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and run all tests with H2
+        run: mvn --batch-mode --no-transfer-progress verify
+      - name: Check migrations, reservations and payments against MySQL
+        env:
+          SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:${{ job.services.mysql.ports[3306] }}/zenvia_test?allowPublicKeyRetrieval=true&sslMode=DISABLED
+          SPRING_DATASOURCE_USERNAME: zenvia_test
+          SPRING_DATASOURCE_PASSWORD: local_fixture_only
+        run: mvn --batch-mode --no-transfer-progress -Dtest=ReservationTests,PaymentTests test

@@ -1,5 +1,14 @@
 # Zenvia
 
+## Phase 13 automated checks
+
+The workflow in `.github/workflows/verify.yml` runs on pushes, pull requests and manual dispatch. After publishing it, open the repository's Actions tab and select **Verify Zenvia** to inspect a run.
+
+1. Java 21 and Maven run `mvn verify` against H2. This includes checks for the public assets, guest and customer navigation, access to staff pages, and the existing application tests.
+2. The job repeats the reservation and payment tests against a fresh MySQL 8.0 service. Flyway applies the migrations before the tests. The second run checks booking concurrency and payment processing on the same database engine used by the application.
+
+The workflow uses disposable database credentials, a simulated payment gateway and test mail delivery. It needs no personal settings or GitHub secrets. For local verification, use `mvn verify` without datasource overrides. Never point these tests at the development or production database because they write test records.
+
 ## Optional Windows setup for repeated local runs
 
 If your Maven hook is already installed, run `mvn spring-boot:run` from the directory containing pom.xml. For a fresh Windows setup with Maven supporting mavenrc_pre.cmd, use the following steps.
