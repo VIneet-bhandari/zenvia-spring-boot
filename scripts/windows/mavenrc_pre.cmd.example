@@ -1,0 +1,12 @@
+@echo off
+if /i not "%CD%"=="REPLACE_WITH_PROJECT_DIRECTORY" exit /b 0
+set "JAVA_HOME=REPLACE_WITH_JDK_21_DIRECTORY"
+if /i not "%~1"=="spring-boot:run" exit /b 0
+set "SPRING_PROFILES_ACTIVE=dev,google,mail"
+set "MAIL_HOST=smtp.gmail.com"
+set "MAIL_PORT=587"
+set "ZENVIA_SETUP=%LOCALAPPDATA%\Zenvia\zenvia-settings.ps1"
+powershell.exe -NoProfile -File "%ZENVIA_SETUP%" -Mode Ensure
+if errorlevel 1 exit /b 1
+for /f "usebackq delims=" %%L in (`powershell.exe -NoProfile -NonInteractive -File "%ZENVIA_SETUP%" -Mode Load`) do set "%%L"
+set "ZENVIA_SETUP="

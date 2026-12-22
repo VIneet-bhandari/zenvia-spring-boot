@@ -1,5 +1,21 @@
 # Zenvia
 
+## Optional Windows setup for repeated local runs
+
+If your Maven hook is already installed, run `mvn spring-boot:run` from the directory containing pom.xml. For a fresh Windows setup with Maven supporting mavenrc_pre.cmd, use the following steps.
+
+1. Copy `scripts/windows/zenvia-settings.ps1` into `%LOCALAPPDATA%\Zenvia`. Keep this directory outside the project.
+2. Copy `scripts/windows/mavenrc_pre.cmd.example` to `%USERPROFILE%\mavenrc_pre.cmd` and replace both directory placeholders with absolute paths without trailing slashes. Preserve any existing hook by merging the example into it.
+3. Run `mvn spring-boot:run` from the project directory in PowerShell. Enter the MySQL, Google OAuth, Razorpay test and Gmail credentials at the prompts. The hook activates dev, google and mail. Mail delivery may process queued confirmations.
+
+Windows PowerShell encrypts settings.dpapi for your local account. Programs running as you can decrypt it. Only use this hook with trusted project code. Keep the separate licence key described below for customer profile updates.
+
+To replace the saved settings, run this in PowerShell.
+
+```powershell
+powershell.exe -NoProfile -File "$env:LOCALAPPDATA\Zenvia\zenvia-settings.ps1" -Mode Reset
+```
+
 ## Phase 12 responsive interface
 
 Restart the application with your existing development settings and refresh the browser. This phase requires no database migration or SMTP setup.
