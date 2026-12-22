@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title>Your Zenvia booking is confirmed</title></head>
+<body style="margin:0;background:#f6faf7;color:#11253c;font:16px/1.5 Arial,sans-serif">
+<main style="max-width:560px;margin:24px auto;padding:28px;background:white;border-top:6px solid #00694a">
+    <strong style="color:#00694a;font-size:22px">Zenvia</strong>
+    <h1 style="font-size:26px">Your booking is confirmed</h1>
+    <p th:text="|Hi ${ride.customer},|"></p>
+    <p>Thanks for booking with us. Here are the details for your ride.</p>
+    <div style="background:#edf7f1;padding:18px">
+        <strong th:text="|${ride.vehicle} · ${ride.registration}|"></strong>
+        <p th:text="|${ride.start} to ${ride.end} (inclusive)|"></p>
+        <p th:text="|Rental days: ${ride.days}|"></p>
+        <p th:text="|Daily price: ${ride.currency} ${ride.dailyPrice}|"></p>
+        <strong th:text="|Total paid: ${ride.currency} ${ride.total}|"></strong>
+    </div>
+    <h2 style="font-size:18px">Pickup location</h2>
+    <strong th:text="${ride.shop}"></strong>
+    <p th:text="|${ride.address}, ${ride.city}, ${ride.state} ${ride.postalCode}|"></p>
+    <p th:text="|Shop phone: ${ride.phone}|"></p>
+    <p>Please bring your original driving licence. Ride safely and have a wonderful journey!</p>
+    <hr>
+    <p style="overflow-wrap:anywhere" th:text="|Booking reference: ${ride.reference}|"></p>
+    <p th:text="|Payment reference: ${ride.paymentId}|"></p>
+    <small>Razorpay Test Mode · This is a simulated rental. No real payment was taken.</small>
+</main>
+</body>
+</html>

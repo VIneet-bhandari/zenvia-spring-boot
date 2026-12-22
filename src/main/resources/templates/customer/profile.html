@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration">
+    <h1>Customer profile</h1>
+    <p role="status" th:if="${saved}">Profile saved.</p>
+    <p th:if="${onFile}">Licence on file. Enter the number again to update your details.</p>
+    <p th:unless="${configured}">Licence storage is unavailable. Configure the encryption key first.</p>
+    <form th:if="${configured}" th:action="@{/customer/profile}" method="post" th:object="${form}">
+        <label for="phone">Phone number</label>
+        <input type="tel" th:field="*{phone}" autocomplete="tel" maxlength="16" required>
+        <small class="error" th:errors="*{phone}"></small>
+        <label for="licence">Driving licence number</label>
+        <input type="password" name="licence" id="licence" maxlength="30" autocomplete="off" required>
+        <small class="error" th:errors="*{licence}"></small>
+        <label for="expiry">Licence expiry date</label>
+        <input type="date" th:field="*{expiry}" required>
+        <small class="error" th:errors="*{expiry}"></small>
+        <button class="action">Save profile</button>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

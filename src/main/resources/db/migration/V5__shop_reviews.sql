@@ -1,0 +1,5 @@
+ALTER TABLE shops ADD COLUMN rejection_reason VARCHAR(500);
+ALTER TABLE shops ADD COLUMN reviewed_by BIGINT;
+ALTER TABLE shops ADD COLUMN reviewed_at TIMESTAMP(6) NULL;
+ALTER TABLE shops ADD COLUMN revision INT NOT NULL DEFAULT 0;
+ALTER TABLE shops ADD CONSTRAINT fk_shop_reviewer FOREIGN KEY (reviewed_by) REFERENCES users(id);

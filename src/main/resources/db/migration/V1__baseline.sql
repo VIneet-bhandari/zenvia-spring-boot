@@ -1,0 +1,1 @@
+-- Start Flyway history with an empty schema. Domain tables come in later phases.

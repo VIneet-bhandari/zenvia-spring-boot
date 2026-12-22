@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop reviews | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration shop">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <h1>Shop reviews</h1>
+    <p role="status" th:if="${notice}" th:text="${notice}"></p>
+    <nav>
+        <a th:href="@{/admin/shops}">Pending</a>
+        <a th:href="@{/admin/shops(status='APPROVED')}">Approved</a>
+        <a th:href="@{/admin/shops(status='REJECTED')}">Rejected</a>
+    </nav>
+    <h2 th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(status.name(), '_', ' ')))}"></h2>
+    <p th:if="${#lists.isEmpty(shops)}">No shops in this list.</p>
+    <article th:each="shop : ${shops}">
+        <a th:href="@{/admin/shops/{id}(id=${shop.id})}" th:text="${shop.name}"></a>
+        <p th:text="|${shop.city}, ${shop.state}|"></p>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

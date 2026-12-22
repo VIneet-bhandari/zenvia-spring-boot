@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My shop | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration shop">
+    <p role="status" th:if="${notice}" th:text="${notice}"></p>
+    <section th:if="${shop == null or editId != null}">
+        <h1 th:text="${editId != null} ? 'Correct your shop' : 'Create your shop'"></h1>
+        <p class="error" th:if="${editId != null and shop != null}" th:text="${shop.rejectionReason}"></p>
+        <p>Your shop stays private until an administrator approves it.</p>
+        <form th:action="${editId != null} ? @{/owner/shop/{id}/resubmit(id=${editId})} : @{/owner/shop}" method="post" enctype="multipart/form-data" th:object="${form}">
+            <p class="error" th:errors="*{global}"></p>
+            <th:block th:if="${editId == null}">
+                <label for="photos">Shop photos (1–5 JPEG or PNG, 5 MB and 16 MP each)</label>
+                <input type="file" id="photos" name="photos" accept="image/jpeg,image/png" multiple required>
+            </th:block>
+            <input th:if="${editId != null}" type="hidden" name="revision" th:value="${revision}">
+            <label for="name">Shop name</label>
+            <input th:field="*{name}" maxlength="100" required>
+            <small class="error" th:errors="*{name}"></small>
+            <label for="description">Description</label>
+            <textarea rows="4" th:field="*{description}" maxlength="1500" required></textarea>
+            <small class="error" th:errors="*{description}"></small>
+            <label for="address">Street address</label>
+            <input th:field="*{address}" maxlength="250" required>
+            <small class="error" th:errors="*{address}"></small>
+            <label for="city">City</label>
+            <input th:field="*{city}" maxlength="80" required>
+            <small class="error" th:errors="*{city}"></small>
+            <label for="state">State or union territory</label>
+            <input th:field="*{state}" maxlength="80" required>
+            <small class="error" th:errors="*{state}"></small>
+            <label for="postalCode">PIN code</label>
+            <input th:field="*{postalCode}" maxlength="6" inputmode="numeric" required>
+            <small class="error" th:errors="*{postalCode}"></small>
+            <label for="contactNumber">Contact number</label>
+            <input th:field="*{contactNumber}" maxlength="16" type="tel" required>
+            <small class="error" th:errors="*{contactNumber}"></small>
+            <button class="action" th:text="${editId != null} ? 'Resubmit for approval' : 'Create shop'"></button>
+        </form>
+    </section>
+    <section th:if="${shop != null}">
+        <h1 th:text="${shop.name}"></h1>
+        <p><a th:href="@{/owner/vehicles}">Manage vehicles</a></p>
+        <div class="gallery"><img th:each="photo : ${shop.images}" th:src="${photo}" th:alt="${shop.name}"></div>
+        <form th:if="${#lists.size(shop.images) < 5}" th:action="@{/owner/shop/{id}/photos(id=${shop.id})}" method="post" enctype="multipart/form-data">
+            <label for="extra">Add shop photos (up to 5 total, JPEG or PNG, 5 MB and 16 MP each)</label>
+            <input type="file" id="extra" name="photos" accept="image/jpeg,image/png" multiple required>
+            <button class="action">Upload photos</button>
+        </form>
+        <span th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(shop.status.name(), '_', ' ')))}"></span>
+        <dl>
+            <dt>Description</dt>
+            <dd th:text="${shop.description}"></dd>
+            <dt>Address</dt>
+            <dd th:text="|${shop.address}, ${shop.city}, ${shop.state} ${shop.postalCode}|"></dd>
+            <dt>Contact number</dt>
+            <dd th:text="${shop.contactNumber}"></dd>
+        </dl>
+        <details>
+            <summary>Delete shop</summary>
+            <p>This removes your shop from listings. A replacement will need fresh approval.</p>
+            <form th:action="@{/owner/shop/{id}/delete(id=${shop.id})}" method="post">
+                <button class="action danger">Confirm deletion</button>
+            </form>
+        </details>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

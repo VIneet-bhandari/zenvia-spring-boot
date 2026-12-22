@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage vehicles | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="wrap inventory shop">
+    <a th:href="@{/owner/shop}">Back to shop</a>
+    <h1>Your vehicles</h1>
+    <p th:if="${notice}" role="status" th:text="${notice}"></p>
+    <p th:if="${vehicles.isEmpty()}">Add your first bike or scooty below.</p>
+    <div class="cards">
+    <article th:each="ride : ${vehicles}">
+        <div class="gallery"><img th:each="photo : ${ride.images}" th:src="${photo}" th:alt="${ride.name}" loading="lazy"></div>
+        <strong th:text="${ride.name}"></strong>
+        <p th:text="|${ride.registrationNumber} · ₹${ride.dailyPrice} per day|"></p>
+        <details>
+            <summary>Remove vehicle</summary>
+            <form method="post" th:action="@{/owner/shop/{shop}/vehicles/{id}/delete(shop=${shopId},id=${ride.id})}">
+                <button class="action danger">Confirm removal</button>
+            </form>
+        </details>
+    </article>
+    </div>
+    <section class="panel"><h2>Add a vehicle</h2>
+    <form th:action="@{/owner/shop/{id}/vehicles(id=${shopId})}" th:object="${form}" method="post" enctype="multipart/form-data">
+        <p th:if="${#fields.hasErrors('*')}" class="error">Check the fields below and reselect your photos.</p>
+        <small class="error" th:errors="*{global}"></small>
+        <label for="type">Type</label>
+        <select th:field="*{type}" required>
+            <option value="">Choose a type</option>
+            <option value="BIKE">Bike</option>
+            <option value="SCOOTY">Scooty</option>
+        </select>
+        <small class="error" th:errors="*{type}"></small>
+        <label for="name">Vehicle name</label>
+        <input th:field="*{name}" maxlength="100" required>
+        <small class="error" th:errors="*{name}"></small>
+        <label for="registrationNumber">Registration number</label>
+        <input th:field="*{registrationNumber}" maxlength="24" required>
+        <small class="error" th:errors="*{registrationNumber}"></small>
+        <label for="engineCapacityCc">Engine capacity (cc)</label>
+        <input th:field="*{engineCapacityCc}" type="number" min="1" required>
+        <small class="error" th:errors="*{engineCapacityCc}"></small>
+        <label for="engineDetails">Engine details</label>
+        <input th:field="*{engineDetails}" maxlength="250" required>
+        <small class="error" th:errors="*{engineDetails}"></small>
+        <label for="dailyPrice">Daily price (₹)</label>
+        <input th:field="*{dailyPrice}" type="number" min="0.01" step="0.01" required>
+        <small class="error" th:errors="*{dailyPrice}"></small>
+        <label for="description">Description</label>
+        <textarea th:field="*{description}" rows="4" maxlength="1500" required></textarea>
+        <small class="error" th:errors="*{description}"></small>
+        <label for="photos">Photos (1–5 JPEG or PNG, 5 MB and 16 MP each)</label>
+        <input type="file" id="photos" name="photos" accept="image/jpeg,image/png" multiple required>
+        <small>The first photo is the cover. Check all details before adding. Vehicles cannot be edited.</small>
+        <button class="action">Add vehicle</button>
+    </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

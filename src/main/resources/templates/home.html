@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${brand} + ' | Bike &amp; scooty rentals'">Bike &amp; scooty rentals</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="wrap home">
+    <p th:if="${registered}" role="status">Account created. You can now <a th:href="@{/login}">sign in</a>.</p>
+    <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+            <div class="eyebrow">Bike &amp; scooty rentals</div>
+            <h1 id="hero-heading">Your ride.<br><em>Your road.</em></h1>
+            <p>Find a local rental shop, compare daily rates and reserve your ride in minutes.</p>
+            <form class="finder" id="finder" role="search" action="#shops">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="search" id="place" aria-label="City, PIN code or shop name" placeholder="City, PIN code or shop name" maxlength="100">
+                <button class="action">Find shops <b aria-hidden="true">→</b></button>
+            </form>
+        </div>
+    </section>
+    <section class="listings" id="shops" tabindex="-1">
+        <div class="section-heading">
+            <div><div class="eyebrow">Explore nearby</div><h2>Rental shops</h2></div>
+            <label class="sort" th:if="${shops.size() > 1}">Sort by
+                <select id="sort"><option value="name">Shop name</option><option value="city">City</option></select>
+            </label>
+        </div>
+        <div id="matches" role="status" hidden></div>
+        <button id="clear-search" type="button" hidden>Clear search</button>
+        <div class="row g-4" id="results">
+            <div class="col-12 col-sm-6 col-lg-4" th:each="shop : ${shops}"
+                 th:attr="data-city=${shop.city},data-name=${shop.name},data-area=|${shop.state} ${shop.postalCode} ${shop.address}|">
+                <article class="shop-card">
+                    <div class="cover-box">
+                        <img class="cover" th:if="${!shop.images.isEmpty()}" th:src="${shop.images[0]}" th:alt="${shop.name}" loading="lazy">
+                        <span class="badge">✓ Approved</span>
+                    </div>
+                    <div class="card-info">
+                        <small th:text="|${shop.city}, ${shop.state}|"></small>
+                        <h3><a th:href="@{/shops/{id}(id=${shop.id})}" th:text="${shop.name}"></a></h3>
+                        <p th:text="${#strings.abbreviate(shop.description, 120)}"></p>
+                        <div class="go">View vehicles <b aria-hidden="true">↗</b></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <p class="empty" th:if="${#lists.isEmpty(shops)}">No approved shops yet. Check back soon.</p>
+    </section>
+    <section id="how">
+        <div class="eyebrow">From search to pickup</div><h2>How it works</h2>
+        <div class="steps">
+            <div><b>01</b><h3>Choose a ride</h3><p>Explore approved shops and compare bikes and scooties by engine size and daily price.</p></div>
+            <div><b>02</b><h3>Pick your dates</h3><p>Choose up to 14 available days. Both pickup and return count toward the price.</p></div>
+            <div><b>03</b><h3>Reserve and pay</h3><p>Complete your customer profile, then finish test checkout during the ten-minute hold.</p></div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

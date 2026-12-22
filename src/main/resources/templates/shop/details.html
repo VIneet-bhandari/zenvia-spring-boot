@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop details | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="wrap shop storefront">
+    <a th:if="${review}" th:href="@{/admin/shops}">Back to reviews</a>
+    <section class="store-intro">
+    <h1 th:text="${shop.name}"></h1>
+    <div class="gallery"><img th:each="photo : ${shop.images}" th:src="${photo}" th:alt="${shop.name}"></div>
+    <p th:text="${shop.description}"></p>
+    <address th:text="|${shop.address}, ${shop.city}, ${shop.state} ${shop.postalCode}|"></address>
+    <p><a th:href="|tel:${shop.contactNumber}|" th:text="${shop.contactNumber}"></a></p>
+    </section>
+    <section th:unless="${review}">
+        <div class="section-heading">
+            <h2>Vehicles</h2>
+            <label class="sort" th:unless="${vehicles.isEmpty()}">Show
+                <select id="vehicle-filter"><option value="">All vehicles</option><option value="BIKE">Bikes</option><option value="SCOOTY">Scooties</option></select>
+            </label>
+        </div>
+        <p id="no-vehicles" class="empty" hidden>No vehicles of this type. Try another filter.</p>
+        <p th:if="${#lists.isEmpty(vehicles)}">No vehicles listed yet.</p>
+        <div class="cards">
+        <article class="ride-card" th:each="ride : ${vehicles}" th:attr="data-type=${ride.type}">
+            <img class="cover" th:src="${ride.images[0]}" th:alt="${ride.name}" loading="lazy">
+            <a th:href="@{/vehicles/{id}(id=${ride.id})}" th:text="${ride.name}"></a>
+            <p th:text="|${ride.type} · ${ride.engineCapacityCc} cc · ₹${ride.dailyPrice} per day|"></p>
+        </article>
+        </div>
+    </section>
+    <section class="panel" th:if="${review}">
+        <p role="status" th:if="${notice}" th:text="${notice}"></p>
+        <p th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(shop.status.name(), '_', ' ')))}"></p>
+        <p th:if="${shop.rejectionReason != null}" th:text="${shop.rejectionReason}"></p>
+        <form th:if="${shop.status.name() == 'PENDING_APPROVAL'}"
+              method="post" th:action="@{/admin/shops/{id}/review(id=${shop.id})}">
+            <input type="hidden" name="revision" th:value="${shop.revision}">
+            <button class="action" name="decision" value="APPROVED">Approve and publish</button>
+            <label for="reason">Reason for rejection (required to reject)</label>
+            <textarea id="reason" name="reason" maxlength="500" rows="3"></textarea>
+            <button class="action danger" name="decision" value="REJECTED">Reject shop</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

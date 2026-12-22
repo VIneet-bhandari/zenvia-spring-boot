@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="wrap dashboard">
+    <div class="dash-heading">
+        <div><div class="eyebrow">My workspace</div><h1 th:text="${title}">Dashboard</h1></div>
+        <form method="post" th:action="@{/logout}"><button class="secondary">Sign out</button></form>
+    </div>
+    <div class="cards dash-links">
+        <a th:if="${customer}" th:href="@{/customer/reservations}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#calendar"/></svg>
+            <h2>My reservations</h2><p>Check a hold, finish payment or revisit a past ride.</p>
+        </a>
+        <a th:if="${customer}" th:href="@{/customer/profile}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#user"/></svg>
+            <h2>Customer profile</h2><p>Manage your phone number and driving licence.</p>
+        </a>
+        <a th:if="${customer}" th:href="@{/} + '#shops'">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#shop"/></svg>
+            <h2>Explore shops</h2><p>Find a vehicle and check available dates.</p>
+        </a>
+        <a th:if="${owner}" th:href="@{/owner/shop}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#shop"/></svg>
+            <h2>Manage my shop</h2><p>View approval status, shop details and photos.</p>
+        </a>
+        <a th:if="${owner}" th:href="@{/owner/vehicles}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#bike"/></svg>
+            <h2>Manage vehicles</h2><p>Add vehicles, upload photos or remove a listing.</p>
+        </a>
+        <a th:if="${owner}" th:href="@{/owner/bookings}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#calendar"/></svg>
+            <h2>Shop bookings</h2><p>Check rental dates, customers and booking history.</p>
+        </a>
+        <a th:if="${admin}" th:href="@{/admin/shops}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#shop"/></svg>
+            <h2>Review shops</h2><p>Approve a shop or explain a rejection.</p>
+        </a>
+        <a th:if="${admin}" th:href="@{/admin/bookings}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#calendar"/></svg>
+            <h2>All bookings</h2><p>Track rentals and confirmation email delivery.</p>
+        </a>
+        <a th:if="${admin}" th:href="@{/admin/payments}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#card"/></svg>
+            <h2>Review payment exceptions</h2><p>Check flagged payments and refund status.</p>
+        </a>
+        <a th:if="${verify}" th:href="@{/verify}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/images/icons.svg#mail"/></svg>
+            <h2>Email verification</h2><p>Review your email status or enter a code.</p>
+        </a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

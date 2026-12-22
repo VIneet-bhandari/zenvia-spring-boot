@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vehicle details | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="wrap product shop">
+    <section class="product-info">
+    <a th:href="@{/shops/{id}(id=${vehicle.shopId})}">Back to shop</a>
+    <h1 th:text="${vehicle.name}"></h1>
+    <div class="gallery"><img th:each="photo : ${vehicle.images}" th:src="${photo}" th:alt="${vehicle.name}"></div>
+    <strong th:text="|₹${vehicle.dailyPrice} per day|"></strong>
+    <p th:text="${vehicle.description}"></p>
+    <dl>
+        <dt>Type</dt><dd th:text="${vehicle.type}"></dd>
+        <dt>Engine</dt><dd th:text="|${vehicle.engineCapacityCc} cc · ${vehicle.engineDetails}|"></dd>
+        <dt>Registration</dt><dd th:text="${vehicle.registrationNumber}"></dd>
+    </dl>
+    </section>
+    <section class="rental" th:attr="data-url=@{/vehicles/{id}(id=${vehicle.id})}">
+        <h2>Check rental dates</h2>
+        <p>Up to 14 days, including pickup and return. India time.</p>
+        <div id="months" aria-live="polite">Loading calendar…</div>
+        <small>Crossed-out dates are unavailable. Choose the same date twice for a one-day ride.</small>
+        <form id="dates" th:action="@{/vehicles/{id}/quote(id=${vehicle.id})}" method="get">
+            <label for="start">Pickup</label>
+            <input id="start" type="date" name="start" required>
+            <label for="end">Return</label>
+            <input id="end" type="date" name="end" required>
+            <button class="action">Check price</button>
+            <button type="reset">Clear dates</button>
+        </form>
+        <output id="estimate" aria-live="polite"></output>
+        <small>A price check does not reserve the vehicle.</small>
+        <p th:if="${guest}"><a th:href="@{/login}">Sign in as a customer to reserve</a></p>
+        <form th:if="${customer}" id="reserve" method="post" th:action="@{/customer/reservations}">
+            <input type="hidden" name="vehicleId" th:value="${vehicle.id}">
+            <input type="hidden" name="start">
+            <input type="hidden" name="end">
+            <button type="submit" class="action" disabled>Reserve for 10 minutes</button>
+        </form>
+    </section>
+</main>
+<script defer th:src="@{/js/calendar.js}"></script>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

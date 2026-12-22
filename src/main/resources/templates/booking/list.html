@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My reservations | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration shop">
+    <h1>My reservations</h1>
+    <nav class="booking-tabs" aria-label="Reservation filters">
+        <a th:href="@{/customer/reservations}" th:classappend="${view == 'all'} ? 'selected'">All</a>
+        <a th:href="@{/customer/reservations(view='holds')}" th:classappend="${view == 'holds'} ? 'selected'">Payment due</a>
+        <a th:href="@{/customer/reservations(view='upcoming')}" th:classappend="${view == 'upcoming'} ? 'selected'">Upcoming &amp; active</a>
+        <a th:href="@{/customer/reservations(view='past')}" th:classappend="${view == 'past'} ? 'selected'">Completed</a>
+    </nav>
+    <p th:if="${reservations.isEmpty()}">No reservations in this view.</p>
+    <article th:each="hold : ${reservations}">
+        <a th:href="@{/customer/reservations/{ref}(ref=${hold.reference})}" th:text="${hold.vehicleName}"></a>
+        <p th:text="${hold.shopName}"></p>
+        <p th:text="|${hold.quote.startDate} to ${hold.quote.endDate}|"></p>
+        <small th:text="|${#strings.replace(hold.status.name(), '_', ' ')} · ₹${hold.quote.totalAmount}|"></small>
+    </article>
+    <p><a th:href="@{/}">Browse shops</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

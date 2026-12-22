@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment review | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration shop">
+    <h1>Payment review</h1>
+    <p th:if="${payments.isEmpty()}">No payments awaiting review.</p>
+    <p th:unless="${payments.isEmpty()}">Check the charge and issue any required test refund in Razorpay. Then refresh its status here.</p>
+    <article th:each="payment : ${payments}">
+        <strong th:text="|${payment.currency} ${payment.amount}|"></strong>
+        <p th:text="${payment.reason}"></p>
+        <p th:text="|Booking ${payment.reference}|"></p>
+        <p th:text="${payment.paymentId}"></p>
+        <form method="post" th:action="@{/admin/payments/{id}/refresh(id=${payment.paymentId})}">
+            <button class="action">Refresh refund status</button>
+        </form>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

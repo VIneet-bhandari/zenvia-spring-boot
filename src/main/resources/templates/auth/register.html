@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body class="auth-page">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration">
+    <h1 th:text="${owner} ? 'Shop owner registration' : 'Customer registration'"></h1>
+    <form method="post" th:action="${owner} ? @{/register/owner} : @{/register/customer}" th:object="${form}">
+        <label for="fullName">Full name</label>
+        <input th:field="*{fullName}" autocomplete="name" maxlength="100" required>
+        <small class="error" th:errors="*{fullName}"></small>
+
+        <label for="email">Email</label>
+        <input th:field="*{email}" type="email" autocomplete="email" maxlength="254" required>
+        <small class="error" th:errors="*{email}"></small>
+
+        <th:block th:if="${owner}">
+            <label for="phoneNumber">Phone number</label>
+            <input th:field="*{phoneNumber}" type="tel" autocomplete="tel" maxlength="16" required>
+            <small class="error" th:errors="*{phoneNumber}"></small>
+        </th:block>
+
+        <label for="password">Password</label>
+        <small>At least 12 characters, up to 72 UTF-8 bytes.</small>
+        <input type="password" name="password" id="password" autocomplete="new-password" minlength="12" required>
+        <small class="error" th:errors="*{password}"></small>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" name="confirmPassword" id="confirmPassword" autocomplete="new-password" required>
+        <small class="error" th:errors="*{confirmPassword}"></small>
+        <button class="action">Create account</button>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

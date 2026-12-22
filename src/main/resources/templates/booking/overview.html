@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking history | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="booking-overview">
+    <h1 th:text="${admin} ? 'All bookings' : 'Shop bookings'"></h1>
+    <p th:if="${bookings.isEmpty()}">No bookings yet.</p>
+    <div class="cards">
+        <article th:each="ride : ${bookings}">
+            <span th:text="${#strings.replace(ride.statusAt(now).name(), '_', ' ')}"></span>
+            <h2 th:text="${ride.vehicle}"></h2>
+            <small th:text="|${ride.shop} · ${ride.registration}|"></small>
+            <p th:text="|Customer · ${ride.customer}|"></p>
+            <p th:text="|${ride.start} to ${ride.end}|"></p>
+            <strong th:text="|${ride.currency} ${ride.total}|"></strong>
+            <p><small th:text="|Reference ${ride.reference}|"></small></p>
+            <p th:if="${admin and ride.emailStatus != null}" th:text="|Confirmation email · ${ride.emailStatus}|"></p>
+        </article>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

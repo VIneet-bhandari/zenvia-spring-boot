@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="assets">
+        <link rel="icon" type="image/svg+xml" th:href="@{/images/mark.svg}">
+        <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/css/manrope.woff2}">
+        <link rel="stylesheet" th:href="@{/css/bootstrap-grid.min.css}">
+        <link rel="stylesheet" th:href="@{/css/site.css}">
+        <script defer th:src="@{/js/site.js}"></script>
+    </th:block>
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap bar">
+        <a class="brand" th:href="@{/}"><img th:src="@{/images/mark.svg}" width="38" height="34" alt="">Zenvia</a>
+        <button id="menu-toggle" type="button" aria-controls="primary" aria-expanded="false" aria-label="Toggle navigation">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        </button>
+        <nav id="primary" aria-label="Main">
+            <a th:href="@{/} + '#shops'">Explore shops</a>
+            <a th:href="@{/} + '#how'">How it works</a>
+            <a th:unless="${navigation?.signedIn}" th:href="@{/register/owner}">List your shop</a>
+        </nav>
+        <div class="account">
+            <a th:if="${navigation?.signedIn}" class="action" th:href="@{/dashboard}">My dashboard</a>
+            <th:block th:unless="${navigation?.signedIn}">
+                <a th:href="@{/login}">Sign in</a>
+                <a class="action signup" th:href="@{/register/customer}">Get started <b aria-hidden="true">↗</b></a>
+            </th:block>
+        </div>
+    </div>
+</header>
+<footer th:fragment="footer" class="site-footer">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}"><img th:src="@{/images/mark.svg}" width="29" height="26" alt="">Zenvia</a>
+        <small>Bike &amp; scooty rentals · India</small>
+        <small>Test mode · No real charges</small>
+        <a href="#main">Back to top ↑</a>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account | Zenvia</title>
+    <th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body class="auth-page">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="registration">
+    <h1>Email verification</h1>
+    <p th:if="${verified}">Your email is verified.</p>
+    <section th:unless="${verified}">
+        <p th:if="${notice}" role="status" th:text="${notice}"></p>
+        <p th:unless="${configured}">Email delivery is not configured yet.</p>
+        <form th:if="${configured}" th:action="@{/verify/send}" method="post">
+            <button class="action">Email me a code</button>
+        </form>
+        <form th:action="@{/verify}" method="post">
+            <label for="code">Verification code</label>
+            <input id="code" name="code" autocomplete="one-time-code" maxlength="36" required>
+            <button class="action">Verify email</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
